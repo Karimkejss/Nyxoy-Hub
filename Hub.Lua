@@ -99,6 +99,22 @@ playerTab:CreateToggle({
     end
 })
 
+-- Misc Tab
+local miscTab = Window:CreateTab("Misc", "settings")
+miscTab:CreateToggle({
+    Name = "No Proximity Prompt Hold",
+    CurrentValue = false,
+    Callback = function(Value)
+        _G.NoPromptHold = Value
+        while _G.NoPromptHold do
+            for _, v in pairs(game:GetService("Workspace"):GetDescendants()) do
+                if v:IsA("ProximityPrompt") then v.HoldDuration = 0 end
+            end
+            task.wait(1)
+        end
+    end
+})
+
 -- Server Tab
 local serverTab = Window:CreateTab("Server", "server")
 serverTab:CreateButton({
