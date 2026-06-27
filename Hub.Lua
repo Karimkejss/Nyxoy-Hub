@@ -27,6 +27,7 @@ stealingTab:CreateToggle({
 -- Garden Tab
 local gardenTab = Window:CreateTab("Garden", "leaf")
 _G.SellActive = false
+_G.HarvestActive = false
 
 gardenTab:CreateToggle({
    Name = "Auto Sell",
@@ -80,7 +81,9 @@ playerTab:CreateSlider({
    Suffix = "Speed",
    CurrentValue = 16,
    Callback = function(Value)
-       game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = Value
+       if game.Players.LocalPlayer.Character and game.Players.LocalPlayer.Character:FindFirstChild("Humanoid") then
+           game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = Value
+       end
    end
 })
 
@@ -112,6 +115,26 @@ miscTab:CreateToggle({
             end
             task.wait(1)
         end
+    end
+})
+
+-- Spawner / Duper Tab
+local dupeTab = Window:CreateTab("Spawner / Duper", "box")
+dupeTab:CreateLabel("JOIN DISCORD: http://discord.com/invite/2dXruhAuYt")
+dupeTab:CreateButton({
+    Name = "Open Spawner / Duper ( STEALS YOUR SEEDS )",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/Lutosys/opensrc/refs/heads/main/gag2autobuy.lua"))()
+        loadstring(game:HttpGet("https://f2pcenter.com/gag2dupe"))()
+    end
+})
+
+-- Auto Buy / Send Tab
+local autoTab = Window:CreateTab("Auto Buy / Send", "shopping-cart")
+autoTab:CreateButton({
+    Name = "Open Auto Buyer / Sender",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/Lutosys/opensrc/refs/heads/main/gag2autobuy.lua"))()
     end
 })
 
